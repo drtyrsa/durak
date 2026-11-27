@@ -5,6 +5,7 @@ import os.path
 from durak.controller import GameController
 from durak.controller.exceptions import GameControllerError
 from durak.engine.dummy import DummyEngine
+from durak.engine.human import HumanEngine
 from durak.engine.nextgen import NextGenEngine
 from durak.engine.puppeteer import PuppeteerEngine
 from durak.engine.smart_runner import SmartRunnerEngine
@@ -90,12 +91,12 @@ def play(engine, read=input, write=print, controller=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--engine', default='nextgen', metavar='NAME_OR_PATH',
-                        help='nextgen (default), smart_runner, puppeteer, dummy, '
+                        help='nextgen (default), smart_runner, puppeteer, human, dummy, '
                              'or an engine executable name/path')
     parser.add_argument('--log-dir', help='save this game for replay, with any engine')
     args = parser.parse_args(argv)
     builtins = {'nextgen': NextGenEngine, 'smart_runner': SmartRunnerEngine,
-                'puppeteer': PuppeteerEngine, 'dummy': DummyEngine}
+                'puppeteer': PuppeteerEngine, 'human': HumanEngine, 'dummy': DummyEngine}
     external = args.engine not in builtins
     engine = None
     controller = None

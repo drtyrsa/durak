@@ -1,0 +1,74 @@
+How to play like Human
+
+Read the rules for this turn from the top. Use the first one that applies. The
+stock is the pile you draw from. A plain card is any non-trump. Low means six
+through ten. A rank opens when it first appears on the table this round. The
+attacker can then add another card of that rank.
+
+For a single play, compare only your two cheapest legal cards. Look at plain
+cards before trumps, lowest rank first. Break ties in clubs, diamonds, hearts,
+spades order. When they take, you can add at most one fewer card than they
+still hold.
+
+What to remember
+
+When you see a pickup, remember up to two of their cards from the table, your
+throw-ins and your previous two. Keep trumps first, then higher ranks. Use the
+same suit order for ties. When the stock runs out, include the face-up trump
+if they drew it. Cross off cards as they appear on the table or in your hand.
+If you miss their final reply before a refill, forget any remembered card that
+could have beaten your last attack.
+
+Remember one suit where you saw them trump a six through ten. Replace it when
+you see that happen in another suit. Erase it when you see them beat a low
+card of that suit naturally. Keep your suit note when they take.
+
+Watch for the trump ace. Count it as gone only when it goes into the discard
+pile after a successful defence.
+
+Leading
+
+1. With the stock empty and two cards in hand, lead the trump ace if you have
+   it.
+2. With the stock empty and two cards each, lead the ace from two cards of the
+   same plain suit if the trump ace has been discarded.
+3. Of your two cheapest cards, lead a low plain card in the suit where you
+   last saw them trump a low card.
+4. Of your two cheapest cards, lead a low plain card if you hold another plain
+   card of its rank. That gives you a follow-up.
+5. Play your cheapest legal card.
+
+After they beat your attack
+
+1. With two cards in the stock and five in each hand, add your cheapest
+   matching plain card. The extra attack gives you the face-up trump at the
+   refill.
+2. Add your cheapest matching card if it is low and plain. Once the stock is
+   empty, add any cheapest match.
+3. End the attack.
+
+Defending
+
+1. On the opening attack, take a plain jack or higher if beating it costs your
+   only trump, that trump is a jack or higher, at least six stock cards
+   remain, and you hold at most six cards.
+2. If they have cards left and your cheapest plain cover opens a rank you
+   remember they hold, use the next plain cover if it is at most two ranks
+   higher and opens no remembered rank.
+3. Beat the attack with your cheapest legal card. If you have no cover, take.
+
+When they take
+
+1. With the stock empty, throw in your entire hand if every card fits.
+2. Throw in as many matching low plain cards as will fit, cheapest first. Keep
+   the rest.
+
+At the table
+
+They attack with 7♣. You have 8♣ and 9♣, and you remember them picking up 8♦.
+Play 9♣. Playing 8♣ would let them throw in 8♦. If an eight is already on the
+table, use 8♣ and save the nine.
+
+The stock is empty and you each have two cards. Hearts are trump and A♥ just
+went into the discard pile. From Q♠ and A♠, lead A♠. If they cover with Q♥,
+throw in Q♠. If they take, lead Q♠ next.

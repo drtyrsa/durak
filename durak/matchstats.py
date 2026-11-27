@@ -21,7 +21,8 @@ def _elo(score):
     return 400 * log10(score / (1 - score)) if 0 < score < 1 else None
 
 
-def _estimate(values):
+def mean_with_interval(values):
+    """Mean and approximate 95% t interval over independent deal averages."""
     score = mean(values)
     se = stdev(values) / sqrt(len(values)) if len(values) > 1 else None
     # No observed variation isn't evidence of certainty (e.g. two wins).
@@ -29,8 +30,13 @@ def _estimate(values):
     if se:
         margin = _t95(len(values) - 1) * se
         interval = [score - margin, score + margin]
-    return {'score': score, 'standard_error': se, 'ci95': interval,
-            'elo_difference': _elo(score),
+    return {'score': score, 'standard_error': se, 'ci95': interval}
+
+
+def _estimate(values):
+    result = mean_with_interval(values)
+    interval = result['ci95']
+    return {**result, 'elo_difference': _elo(result['score']),
             'elo_ci95': [_elo(value) for value in interval] if interval else None}
 
 

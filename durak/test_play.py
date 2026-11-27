@@ -49,7 +49,8 @@ class TerminalPlayTest(unittest.TestCase):
         self.assertIn('Game ended.', messages[-1])
 
     def test_builtin_selection(self):
-        for args, name in (([], 'NextGenEngine'), (['--engine', 'dummy'], 'DummyEngine')):
+        for args, name in (([], 'NextGenEngine'), (['--engine', 'dummy'], 'DummyEngine'),
+                           (['--engine', 'human'], 'HumanEngine')):
             with patch('durak.play.' + name) as factory, patch('durak.play.play') as run:
                 main(args)
                 run.assert_called_once_with(factory.return_value)

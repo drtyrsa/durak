@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from durak.controller import GameController
 from durak.engine.dummy import DummyEngine
+from durak.engine.human import HumanEngine
 from durak.engine.nextgen import NextGenEngine
 from durak.engine.puppeteer import PuppeteerEngine
 from durak.engine.smart_runner import SmartRunnerEngine
@@ -60,20 +61,26 @@ def play_game(first, second, seed, timings=None, details=None):
         for index, player in enumerate((controller._player1, controller._player2)):
             if engines[index]._cards != player.cards:
                 raise AssertionError('engine hand diverged from controller')
-            memory = (engines[index]._memory.enemy if isinstance(engines[index], NextGenEngine)
-                      else engines[index]._enemy if isinstance(
-                          engines[index], (SmartRunnerEngine, PuppeteerEngine))
-                      else None)
-            if memory is not None and controller.state == 'moving':
-                enemy = (controller._player2, controller._player1)[index]
-                # Just-played cards are still in memory until the next observation.
-                remembered = memory - set(controller.on_table)
-                if not remembered <= enemy.cards:
-                    raise AssertionError('engine remembered cards the opponent does not hold')
+            if controller.state != 'moving':
+                continue
+            engine = engines[index]
+            if isinstance(engine, NextGenEngine):
+                memory = engine._memory.enemy
+            elif isinstance(engine, (SmartRunnerEngine, PuppeteerEngine)):
+                memory = engine._enemy
+            elif isinstance(engine, HumanEngine):
+                memory = set(engine.remembered)
+            else:
+                continue
+            enemy = (controller._player2, controller._player1)[index]
+            # Just-played cards are still in memory until the next observation.
+            if not memory - set(controller.on_table) <= enemy.cards:
+                raise AssertionError('engine remembered cards the opponent does not hold')
     raise RuntimeError('game exceeded 5000 actions (seed %d)' % seed)
 
 
 ENGINES = {
+    'human': HumanEngine,
     'nextgen': NextGenEngine,
     'previous': lambda: NextGenEngine(middlegame='dummy'),  # Dummy middlegame, same endgame
     'smart_runner': SmartRunnerEngine,

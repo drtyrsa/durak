@@ -61,7 +61,7 @@ class SharedDiagnosticsTest(unittest.TestCase):
 
     def test_complete_logs_replay_for_every_engine_including_external(self):
         launcher = self.external_dummy()
-        for engine in ('dummy', 'nextgen', str(launcher)):
+        for engine in ('dummy', 'nextgen', 'human', str(launcher)):
             with self.subTest(engine=engine):
                 browser = self.browser(engine)
                 for _ in range(1500):
@@ -87,6 +87,14 @@ class SharedDiagnosticsTest(unittest.TestCase):
                     self.assertTrue(details)
                     self.assertTrue(any(a['strategy'] == 'smart' for a in details))
                     self.assertTrue(any(a['strategy'] == 'exact' for a in details))
+                elif engine == 'human':
+                    for action in viewer.actions:
+                        if action['player'] == 'player2':
+                            detail = action['analysis']
+                            self.assertEqual(detail['strategy'], 'human')
+                            self.assertTrue(detail['reason'])
+                            self.assertCountEqual(detail['chosen'], action['cards'])
+                            self.assertLessEqual(len(detail['remembered']), 2)
                 else:
                     self.assertFalse(any('analysis' in a for a in viewer.actions))
                 saved = json.loads(Path(browser.log_filename).read_text().splitlines()[1])

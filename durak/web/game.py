@@ -3,6 +3,7 @@ from pathlib import Path
 
 from durak.controller import GameController
 from durak.engine.dummy import DummyEngine
+from durak.engine.human import HumanEngine
 from durak.engine.nextgen import NextGenEngine
 from durak.engine.puppeteer import PuppeteerEngine
 from durak.engine.smart_runner import SmartRunnerEngine
@@ -26,6 +27,7 @@ class BrowserGame:
             'puppeteer': ('Puppeteer', 'Profiles your habits and exploits them.',
                           PuppeteerEngine),
             'dummy': ('Dummy', 'Simple strategy.', DummyEngine),
+            'human': ('Human', 'Remembers two cards and plays by a short rulebook.', HumanEngine),
         }
         self.default_engine = engine
         if engine not in self.engines:
@@ -66,7 +68,7 @@ class BrowserGame:
             self.controller._logger_enabled = self.log_filename is not None
             self.controller._player2.name = self.engines[engine_id][0]
             self.engine = self.engines[engine_id][2]()
-            if isinstance(self.engine, (NextGenEngine, SmartRunnerEngine, PuppeteerEngine)):
+            if hasattr(self.engine, 'explain_decisions'):
                 self.engine.explain_decisions = self.log_filename is not None
             data = self.controller.start_new_game(ignore_winner=False)
             self.trump = data['trump']

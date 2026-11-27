@@ -30,6 +30,7 @@ setup(
         'console_scripts': [
             'durak-autoplay=durak.autoplay:main',
             'durak-dummy=durak.engine.dummy:main',
+            'durak-human=durak.engine.human:main',
             'durak-nextgen=durak.engine.nextgen:main',
             'durak-puppeteer=durak.engine.puppeteer:main',
             'durak-play=durak.play:main',
